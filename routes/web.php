@@ -522,7 +522,7 @@ Route::group(['middleware' => ['auth', 'role:status']], function () {
         Route::get('rekening/list', [MasterRekeningController::class, 'list']);
         Route::get('spj-diklat/verification-list/{id}', [SpjVerificationController::class, 'getVerificationsBySpjDiklatId']);
         Route::get('spj-diklat/download-nominatif/{id}', [SpjDiklatController::class, 'generateNominatif'])
-                ->name('spj-diklat.download-nominatif');
+            ->name('spj-diklat.download-nominatif');
     });
 
     /**
@@ -613,6 +613,9 @@ Route::group(['middleware' => ['auth', 'role:status']], function () {
             Route::get('tim/norma-hasil/viewLaporan/{id}/{jenis}', [TimNormaHasilController::class, 'viewLaporan']);
             Route::get('nh/laporan/export', [ArsiparisNormaHasilController::class, 'export_laporan']);
             Route::get('nh/dokumen/export', [ArsiparisNormaHasilController::class, 'export_dokumen']);
+            Route::get('/kelola-arsip/index', function () {
+                return view('arsiparis.kelola-arsip.index');
+            })->name('kelola-arsip.index');
         });
 
 
