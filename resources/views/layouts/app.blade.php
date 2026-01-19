@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
     <title>@yield('title') – SIMWAS</title>
     <link rel="shortcut icon" href="{{ asset('img/simwas.png') }}" type="image/x-icon">
@@ -19,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('library') }}/select2/dist/css/select2.css">
     <link rel="stylesheet" href="{{ asset('library') }}/@ttskch/select2-bootstrap4-theme/dist/select2-bootstrap4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     @stack('style')
 
     <!-- Template CSS -->
@@ -26,8 +28,11 @@
     <link rel="stylesheet" href="{{ asset('css/components.css') }}">
 </head>
 
+@include('components.arsiparis.modal-detail-arsip')
+@include('components.arsiparis.modal-preview-dokumen')
+
 <body>
-    <div class="center-body modal fade show" id="modal-loader">
+    <div class="center-body modal fade" id="modal-loader" tabindex="-1">
         <div class="loader-circle-75">
         </div>
     </div>
@@ -51,6 +56,7 @@
         <script src="{{ asset('library/moment/min/moment.min.js') }}"></script>
         <script src="{{ asset('js/stisla.js') }}"></script>
         <script src="{{ asset('library/select2/dist/js/select2.full.js') }}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         @stack('scripts')
 
         <!-- Template JS File -->
@@ -71,23 +77,44 @@
                         dataType: "json",
                         success: function(response) {
                             $.each(response.changelog, function(key, item) {
-                                $('#footer-changelogs').append('<div class="d-flex flex-column mb-4">\
-                                    <div class="d-flex flex-row changelog-list">\
-                                        <div style="min-width: 150px" class="d-flex flex-column">\
-                                            <div>\
-                                                <span class="badge alert-primary mr-2 mb-2">v' + item.versi + '</span>\
-                                            </div>\
-                                            <span>' + item.tgl_changelog + '</span>\
-                                        </div>\
-                                        <div class="d-flex flex-column flex-grow-1">\
-                                            <h5 class="text-dark">' + item.judul + '</h5>\
-                                            <p class="mb-0">' + item.keterangan + '</p>\
-                                            <ul>\
-                                                <li>' + item.changelogsisi.map(c => c.isi).join('<li>') + '</li>\
-                                            </ul>\
-                                        </div>\
-                                    </div>\
-                                </div>')
+                                $('#footer-changelogs').append(
+                                    '<div class="d-flex flex-column mb-4">\
+                                                                                                                                    <div class="d-flex flex-row changelog-list">\
+                                                                                                                                        <div style="min-width: 150px" class="d-flex flex-column">\
+                                                                                                                                            <div>\
+                                                                                                                                                <span class="badge alert-primary mr-2 mb-2">v' +
+                                    item
+                                    .versi +
+                                    '</span>\
+                                                                                                                                            </div>\
+                                                                                                                                            <span>' +
+                                    item
+                                    .tgl_changelog +
+                                    '</span>\
+                                                                                                                                        </div>\
+                                                                                                                                        <div class="d-flex flex-column flex-grow-1">\
+                                                                                                                                            <h5 class="text-dark">' +
+                                    item
+                                    .judul +
+                                    '</h5>\
+                                                                                                                                            <p class="mb-0">' +
+                                    item
+                                    .keterangan +
+                                    '</p>\
+                                                                                                                                            <ul>\
+                                                                                                                                                <li>' +
+                                    item
+                                    .changelogsisi.map(
+                                        c => c
+                                        .isi)
+                                    .join(
+                                        '<li>') +
+                                    '</li>\
+                                                                                                                                            </ul>\
+                                                                                                                                        </div>\
+                                                                                                                                    </div>\
+                                                                                                                                </div>'
+                                )
                             });
                             $.each(response.versi, function(key, v) {
                                 $('#versi-changelogs').append(
